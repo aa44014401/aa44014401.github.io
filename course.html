@@ -607,6 +607,8 @@
   ol.lectures li i{font-style:normal;font-size:12.5px;color:var(--paper-3);white-space:nowrap}
   ol.lectures li.soon{color:var(--paper-3)}
   ol.lectures li.soon i{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px}
+  ol.lectures li.done em{flex:1}
+  ol.lectures li.done i{color:var(--gold-deep)}
   .lec-tip{margin:14px 0 0;font-size:14px;line-height:1.75;color:var(--paper-3)}
   .lec-tip b{color:var(--gold);font-weight:600}
 </style>
@@ -704,7 +706,7 @@
       <h2>代書實務講解｜24 講專題</h2>
       <p class="lede">以單一主題為單位的實務講解，從謄本判讀一路到遺產贈與稅申報。可整套進修，也可挑你手上正在卡的那一講。</p>
       <ol class="lectures" id="lectures"></ol>
-      <p class="lec-tip"><b>會員限定：</b>點各講開啟簡報前，請先用報名時填的 Gmail 登入 Google，取得授權的帳號才能觀看。沒有權限的帳號會看到 Google 的「要求存取權」頁面，可直接按「要求存取權」並私訊我，確認後開通。</p>
+      <p class="lec-tip"><b>會員限定：</b>各講簡報與影片都在<a href="classroom.html">會員教室</a>，用報名時填的 Gmail 登入授權後即可觀看。還不是學員？依下方步驟報名開通。</p>
       <div class="grid1px plans">
         <div class="plan hi"><span class="kind">單講</span><h3>單講簡報講解</h3><p>含該講完整簡報教材。</p><div class="foot"><span class="price"><span class="cur">NT$</span><b>1,500</b><span class="per">／講</span></span></div></div>
         <div class="plan"><span class="kind">加購</span><h3>錄製音檔</h3><p>加購該講的錄製音檔，可反覆回聽。</p><div class="foot"><span class="price"><span class="cur">NT$</span><b>1,500</b><span class="per">／講加購</span></span></div></div>
@@ -752,16 +754,16 @@
 (function(){
   // 24 講清單（兩欄排列）
   var L = ["謄本完全解析","國有地交換實務","108 年案件回顧與案例分享","車位贈與實務","特定工廠登記實務","搭排搭橋與補辦","一般工廠登記","買賣解約實務","繼承登記","抵押權","共有物處分與分割","建物第一次登記","房地合一稅與土增稅","地政士法與洗錢防制","農地與農業用地移轉","預告登記、查封與限制登記","信託登記","都市更新與危老重建","公同共有與祭祀公業","土地徵收與區段徵收","身分核對、印鑑證明與冒名風險","地上權、農育權與不動產役權","時效取得與相鄰關係","遺產稅與贈與稅申報"];
-  // 各講簡報（Google 雲端硬碟檔案 ID；會員用開通的 Gmail 登入即可直接開啟）
-  var D = ["1WWeovNylLcM5PqM0BeIE_axMFgVnEedp", "1nVXZkIohy-Lr6NwIljy0becJ3l0tZw8v", "1KUjyc6zrXswITWQnmznXnCOjC2laBCPZ", "1JCRdZgL_7F1FLEeUgLpxY1QshN3j3kt2", "1xv3TylF9H7nQIpt5chX_fvwDNXvJAGer", "1KyTCH6NPQe5SXjhboWByw-ToiNEJkTjP", "1teomiUf_lmK02p9VjAS1ALKl5udN_ngd", "1JKCiWZn44RsVoyqOb4fnDSG546Rzxduy", "1pnh9acQOA1olbuglA_XIH8yDRSoeT9Mf", "190iXo8SMW3X-19P7XmaxJ291gCVT5ON9", "1kzrOHM43EiOSiRcyOVI2BRbOIjk3HFwD", "1LNd13synMYCQAupXwlFXAxxRIPVPj6ME", "1nyFFlBfasEpAQCk-UjDDHsNGMPkWYCvk", "14wsuCeA8hPhjckt4x1ePrzjVCY_7_pOT", "16AAlHRfqqdUbiIp7R59n7JEnnylfgboMOi88ULnfpKE", "1AF-GqqLS7EecZhrkDQyD26_fk5j5x4_XJ7xCbQaIXxE", "1fsBNj4AKgKVkKsJFR2PDV2RO0hMhBkRYG1yEeRtAVY0", "12thLmuzjn6064D0hX4lfU-VJj9WLswUL7rz_lF0tFMM", "1X_Ff4dzKn6-J0u_PubGRm05kH4TdwAn4npmv_CWn628"];
-  var EXTRA = [[35, "外國人與大陸人士取得不動產", "15mPpi_YgNIM7gPug6Pz9YxZYKn2OPhLFtWSLAVx2qs4"]];
-  function lecItem(no, t, id){
+  // 已上架的講次（true=已開課，false=準備中）；實際簡報／影片在「會員教室」登入後觀看，此頁不放檔案連結
+  var READY = [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true];
+  var EXTRA = [[35, "外國人與大陸人士取得不動產", true]];
+  function lecItem(no, t, ready){
     var n = '<span>第 ' + (no < 10 ? "0" : "") + no + ' 講</span>';
-    if (!id) return '<li class="soon">' + n + '<em>' + t + '</em><i>準備中</i></li>';
-    return '<li><a href="https://drive.google.com/file/d/' + id + '/view" target="_blank" rel="noopener noreferrer">' + n + '<em>' + t + '</em><i>開啟 ↗</i></a></li>';
+    if (!ready) return '<li class="soon">' + n + '<em>' + t + '</em><i>準備中</i></li>';
+    return '<li class="done">' + n + '<em>' + t + '</em><i>已上架</i></li>';
   }
   var lec = document.getElementById("lectures");
-  if (lec) lec.innerHTML = L.map(function(t, i){ return lecItem(i + 1, t, D[i]); }).join("") + EXTRA.map(function(x){ return lecItem(x[0], x[1], x[2]); }).join("");
+  if (lec) lec.innerHTML = L.map(function(t, i){ return lecItem(i + 1, t, READY[i]); }).join("") + EXTRA.map(function(x){ return lecItem(x[0], x[1], x[2]); }).join("");
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   var cur = document.querySelector('nav.main a[aria-current="page"]');
