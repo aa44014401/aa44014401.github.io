@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>一鍵登記清冊（謄本帶入）｜地政說書人</title>
+<style>
+  :root{
+    --ink:#0F1014;--ink-2:#16171E;--line:#2C2E39;--line-soft:#23252E;
+    --gold:#D5B15C;--gold-hi:#F1D99A;--gold-deep:#A68A50;--brick:#B9604D;
+    --paper:#EFE9DC;--paper-2:#B6B0A4;--paper-3:#8C877D;--card:#17181F;
+    --serif:"DZ Serif","Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+    --sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.8}
+  a{color:var(--gold)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+  header{border-bottom:1px solid var(--line-soft);background:rgba(15,16,20,.92);position:sticky;top:0;z-index:5}
+  .top{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+  .seal{width:34px;height:34px;border:1.5px solid var(--brick);color:var(--brick);border-radius:8px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:12px;line-height:1.05;text-align:center}
+  .top b{font-family:var(--serif);letter-spacing:.12em}
+  .top a{margin-left:auto;font-size:14px;text-decoration:none}
+  h1{font-family:var(--serif);font-size:clamp(24px,4vw,34px);margin:40px 0 10px}
+  .lede{color:var(--paper-2);max-width:68ch}
+  .priv{margin:18px 0;border:1px solid var(--gold-deep);border-radius:8px;background:rgba(213,177,92,.06);padding:14px 16px;font-size:14px;color:var(--paper-2)}
+  .priv b{color:var(--gold)}
+  .drop{margin-top:22px;border:1.5px dashed var(--gold-deep);border-radius:12px;padding:34px 20px;text-align:center;background:var(--card);cursor:pointer;transition:.15s}
+  .drop.hot{border-color:var(--gold);background:#1d1e26}
+  .drop p{margin:6px 0;color:var(--paper-2)}
+  .drop .big{font-family:var(--serif);font-size:19px;color:var(--paper)}
+  .btn{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.04em;padding:11px 22px;border-radius:6px;border:1px solid var(--gold-deep);background:none;color:var(--gold);cursor:pointer}
+  .btn.solid{background:var(--gold);color:#14150F;border-color:var(--gold)}
+  .btn.solid:hover{background:var(--gold-hi)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .status{margin-top:14px;font-size:14px;color:var(--paper-3);min-height:1.4em}
+  .status.err{color:var(--brick)}
+  table.edit{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+  table.edit th,table.edit td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  table.edit th{background:var(--ink-2);color:var(--gold);font-family:var(--serif);font-weight:600;font-size:13px;white-space:nowrap}
+  table.edit input{width:100%;background:var(--ink);border:1px solid var(--line-soft);border-radius:4px;color:var(--paper);font:inherit;font-size:13.5px;padding:5px 7px}
+  table.edit input:focus{outline:none;border-color:var(--gold-deep)}
+  .del{background:none;border:0;color:var(--brick);cursor:pointer;font-size:16px}
+  .zone{font-size:12px;color:var(--paper-3)}
+  .hint{font-size:13px;color:var(--paper-3);margin-top:8px}
+
+  /* 登記清冊版面 */
+  #out{margin-top:30px}
+  .sheet{background:#fff;color:#000;border:1px solid #000;margin:0 auto;font-family:"PMingLiU","Noto Serif TC",serif}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet td{border:1px solid #000;padding:4px 5px;font-size:13px;text-align:center;vertical-align:middle;word-break:break-all}
+  .sheet .vhead{writing-mode:vertical-rl;letter-spacing:.3em;font-weight:700;width:26px}
+  .sheet .lab{background:#f4f4f4;font-weight:600;white-space:nowrap}
+  .sheet .title{font-size:16px;font-weight:700;letter-spacing:.5em;padding:8px}
+  .sheet .foot{font-size:11px;text-align:left;border:0;padding:6px 2px}
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    body{background:#fff}
+    header,.wrap > *:not(#out),.noprint{display:none !important}
+    .wrap{max-width:none;padding:0}
+    #out{margin:0}
+    .sheet{border:1px solid #000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span class="seal">說<br>書</span>
+    <b>地政說書人</b>
+    <a href="index.html">← 回官網</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>一鍵登記清冊（謄本帶入）</h1>
+  <p class="lede">把土地謄本（電子謄本 PDF）拖進來，自動抓出鄉鎮市區、段、小段、地號、面積、權利範圍，套進登記清冊版面，一鍵列印或另存 PDF。多筆可一次拖多個檔。</p>
+
+  <div class="priv">🔒 <b>資料不會上傳</b>：謄本在你的瀏覽器裡解析，不會傳到任何伺服器，所有權人等個資不會離開你的電腦。關掉頁面即清除。</div>
+
+  <div class="drop" id="drop">
+    <p class="big">把謄本 PDF 拖到這裡</p>
+    <p>或點此選擇檔案（可多選）</p>
+    <p class="hint">僅支援有文字的「電子謄本」PDF；拍照／掃描的謄本沒有文字層，無法自動解析。</p>
+    <input type="file" id="file" accept="application/pdf" multiple hidden>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div id="editwrap" style="display:none">
+    <table class="edit" id="edit">
+      <thead><tr>
+        <th>鄉鎮市區</th><th>段</th><th>小段</th><th>地號</th><th>面積(㎡)</th><th>權利範圍</th><th>備註</th><th class="zone">使用分區</th><th></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row-btns noprint">
+      <button class="btn" id="addrow">＋ 新增一列</button>
+      <button class="btn solid" id="gen">產生登記清冊 →</button>
+    </div>
+    <p class="hint">使用分區僅供你參考，不印在登記清冊上（清冊無此欄）。欄位都可手動修改。</p>
+  </div>
+
+  <div id="out"></div>
+  <div class="row-btns noprint" id="printrow" style="display:none">
+    <button class="btn solid" id="print">🖨 列印 / 另存 PDF</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  // ---- 地號正規化：0124-0006 -> 124-6 ----
+  function normNum(mu, zi){
+    mu = String(parseInt(mu,10));
+    zi = parseInt(zi,10);
+    return zi ? (mu + "-" + zi) : mu;
+  }
+  // ---- 解析謄本純文字（可單獨測試）----
+  function parseTranscriptText(text){
+    var t = text.replace(/\u3000/g," ");
+    var o = {鄉鎮市區:"",段:"",小段:"",地號:"",面積:"",權利範圍:"",備註:"",使用分區:""};
+    // 標題：XX市/鄉/鎮/區 + XX段 [+ XX小段] + 0000-0000地號
+    var m = t.match(/([\u4e00-\u9fff]{1,6}?[市鄉鎮區])\s*([\u4e00-\u9fff]{1,8}?段)\s*([\u4e00-\u9fff]{1,8}?小段)?\s*(\d{3,4})-(\d{3,4})\s*地號/);
+    if (m){
+      o.鄉鎮市區 = m[1]; o.段 = m[2]; o.小段 = m[3]||""; o.地號 = normNum(m[4], m[5]);
+    } else {
+      // 退而求其次：分別抓
+      var ma = t.match(/([\u4e00-\u9fff]{1,6}?[市鄉鎮區])\s*([\u4e00-\u9fff]{1,8}?段)/); if(ma){o.鄉鎮市區=ma[1];o.段=ma[2];}
+      var mn = t.match(/(\d{3,4})-(\d{3,4})\s*地號/); if(mn) o.地號=normNum(mn[1],mn[2]);
+    }
+    var fa = t.match(/面\s*積[：:]\D*?([\d,]+\.\d+)\s*平方公尺/); if(fa) o.面積 = fa[1];
+    var pr = t.match(/權利範圍[：:]\s*([^\s，,]+)/); if(pr){ o.權利範圍 = /全部/.test(pr[1]) ? "全部" : pr[1]; }
+    var uz = t.match(/使用分區[：:]\s*([^\s　]+)/); if(uz) o.使用分區 = uz[1].replace(/[（(]空白[)）]/,"（空白）");
+    return o;
+  }
+  window.parseTranscriptText = parseTranscriptText; // for testing
+
+  // ---- UI ----
+  var drop=document.getElementById("drop"), fileInput=document.getElementById("file"),
+      status=document.getElementById("status"), editwrap=document.getElementById("editwrap"),
+      tbody=document.querySelector("#edit tbody"), out=document.getElementById("out"),
+      printrow=document.getElementById("printrow");
+
+  function setStatus(msg, err){ status.textContent=msg||""; status.className="status"+(err?" err":""); }
+
+  function addRow(d){
+    d = d||{鄉鎮市區:"",段:"",小段:"",地號:"",面積:"",權利範圍:"",備註:"",使用分區:""};
+    var tr=document.createElement("tr");
+    var fields=["鄉鎮市區","段","小段","地號","面積","權利範圍","備註","使用分區"];
+    fields.forEach(function(f){
+      var td=document.createElement("td");
+      var inp=document.createElement("input"); inp.value=d[f]||""; inp.dataset.f=f;
+      if(f==="使用分區"){ td.className="zone"; }
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    var tdx=document.createElement("td"); var b=document.createElement("button");
+    b.className="del"; b.textContent="✕"; b.title="刪除"; b.onclick=function(){ tr.remove(); };
+    tdx.appendChild(b); tr.appendChild(tdx);
+    tbody.appendChild(tr);
+    editwrap.style.display="";
+  }
+  function collect(){
+    return [].map.call(tbody.querySelectorAll("tr"), function(tr){
+      var o={}; [].forEach.call(tr.querySelectorAll("input"), function(i){ o[i.dataset.f]=i.value.trim(); }); return o;
+    });
+  }
+
+  async function handleFiles(files){
+    if(!window.pdfjsLib){ setStatus("PDF 元件載入失敗，請檢查網路後重新整理。", true); return; }
+    var pdfs=[].filter.call(files, function(f){ return /pdf$/i.test(f.name) || f.type==="application/pdf"; });
+    if(!pdfs.length){ setStatus("請選擇 PDF 檔。", true); return; }
+    setStatus("解析中…");
+    var ok=0, fail=0;
+    for(var i=0;i<pdfs.length;i++){
+      try{
+        var buf=await pdfs[i].arrayBuffer();
+        var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+        var text="";
+        for(var p=1;p<=pdf.numPages;p++){
+          var pg=await pdf.getPage(p); var tc=await pg.getTextContent();
+          text += tc.items.map(function(it){return it.str;}).join(" ") + "\n";
+        }
+        if(!text.replace(/\s/g,"")){ fail++; continue; } // 無文字層（掃描檔）
+        var d=parseTranscriptText(text);
+        if(!d.地號 && !d.段){ fail++; continue; }
+        addRow(d); ok++;
+      }catch(e){ fail++; }
+    }
+    if(ok) setStatus("已帶入 "+ok+" 筆" + (fail?("；"+fail+" 個檔無法解析（可能是掃描檔，請手動新增）。"):"。"));
+    else setStatus("沒有可解析的電子謄本（"+fail+" 個檔無文字層或非謄本）。可按「新增一列」手動填。", true), editwrap.style.display="";
+  }
+
+  drop.onclick=function(){ fileInput.click(); };
+  fileInput.onchange=function(){ handleFiles(fileInput.files); };
+  ["dragover","dragenter"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("hot");}); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("hot");}); });
+  drop.addEventListener("drop",function(e){ handleFiles(e.dataTransfer.files); });
+  document.getElementById("addrow").onclick=function(){ addRow(); };
+
+  // ---- 產生登記清冊版面 ----
+  function esc(s){ return (s||"").replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+  function cell(v, cls){ return '<td class="'+(cls||"")+'">'+esc(v)+'</td>'; }
+  function genSheet(lands){
+    var N = Math.max(lands.length, 1);
+    var COLS = Math.max(N, 3); // 至少畫 3 欄留空
+    function valcells(key){
+      var s="";
+      for(var i=0;i<COLS;i++){ s+=cell(i<lands.length?lands[i][key]:""); }
+      return s;
+    }
+    var h='<div class="sheet"><table>';
+    h+='<tr><td class="title" colspan="'+(COLS+3)+'">登　記　清　冊　　申請人　　簽章</td></tr>';
+    // 土地標示：左邊 vhead(土地標示) 跨多列 + 標籤2欄
+    var rows=[
+      ["坐落・鄉鎮市區","鄉鎮市區"],
+      ["坐落・段","段"],
+      ["坐落・小段","小段"],
+      ["(2)地號","地號"],
+      ["(3)面積(平方公尺)","面積"],
+      ["(4)權利範圍","權利範圍"],
+      ["(5)備註","備註"]
+    ];
+    rows.forEach(function(r,idx){
+      h+='<tr>';
+      if(idx===0) h+='<td class="vhead" rowspan="'+rows.length+'">土地標示</td>';
+      h+='<td class="lab" colspan="2">'+esc(r[0])+'</td>';
+      h+=valcells(r[1]);
+      h+='</tr>';
+    });
+    h+='<tr><td class="foot" colspan="'+(COLS+3)+'">（民）地地籍05-（民）表二　建物標示部分如有建物，請用 Claude 技能或空白表另填。本清冊僅列不動產標示，不含所有權人個資。</td></tr>';
+    h+='</table></div>';
+    return h;
+  }
+  document.getElementById("gen").onclick=function(){
+    var lands=collect().filter(function(d){ return d.地號||d.段||d.面積; });
+    if(!lands.length){ setStatus("沒有資料可產生，請先帶入或新增一列。", true); return; }
+    out.innerHTML=genSheet(lands);
+    printrow.style.display="";
+    out.scrollIntoView({behavior:"smooth",block:"start"});
+    setStatus("已產生 "+lands.length+" 筆的登記清冊，可列印或另存 PDF。");
+  };
+  document.getElementById("print").onclick=function(){ window.print(); };
+})();
+</script>
+</body>
+</html>
