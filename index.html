@@ -613,6 +613,42 @@
   ol.lectures li.soon i{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px}
   .lec-tip{margin:14px 0 0;font-size:14px;line-height:1.75;color:var(--paper-3)}
   .lec-tip b{color:var(--gold);font-weight:600}
+
+  /* ---------- 身分路線選擇器 ---------- */
+  .route{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
+  .rt{display:flex;flex-direction:column;gap:9px;padding:24px 22px;border:1px solid var(--hair);border-radius:var(--r);background:var(--card);transition:border-color .18s}
+  .rt:hover{border-color:var(--soft)}
+  .rt .tag2{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--gold-deep)}
+  .rt h3{font-size:19px;color:var(--paper)}
+  .rt p{font-size:14px;color:var(--paper-2);flex:1}
+  .rt .goes{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding-top:12px;border-top:1px dashed var(--line)}
+  .rt .goes a{font-size:14px;color:var(--gold);text-decoration:none;padding:4px 0;min-height:32px;display:flex;align-items:center}
+  .rt .goes a::before{content:"→ ";color:var(--gold-deep);margin-right:4px}
+  .rt .goes a:hover{color:var(--gold-hi)}
+
+  /* ---------- 地政名詞小辭典 ---------- */
+  .gloss-find{margin:24px 0 4px}
+  .gloss-find input{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;color:var(--paper);font:inherit;font-size:15px}
+  .gloss-find input:focus{outline:none;border-color:var(--gold-deep)}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 44px;margin-top:10px}
+  .gterm{padding:18px 0 16px;border-top:1px solid var(--line)}
+  .gterm dt{font-family:var(--serif);font-size:16.5px;color:var(--gold-hi);margin-bottom:5px}
+  .gterm dd{margin:0;font-size:14px;color:var(--paper-2);line-height:1.8}
+  .gloss-none{color:var(--paper-3);font-size:14px;padding:18px 0;display:none}
+
+  /* ---------- 訂閱 ---------- */
+  .sub{border:1px solid var(--soft);border-radius:var(--r);background:linear-gradient(135deg,rgba(213,177,92,.07),var(--card) 55%);padding:30px 30px;margin-top:30px}
+  .sub h3{font-size:21px;color:var(--paper);margin-bottom:8px}
+  .sub .lede{margin-bottom:4px}
+  .sub form{display:grid;gap:12px;max-width:540px;margin-top:20px}
+  .sub .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sub input,.sub select{background:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--paper);font:inherit;font-size:15px;width:100%}
+  .sub input:focus,.sub select:focus{outline:none;border-color:var(--gold-deep)}
+  .sub select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A68A50' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .sub button{justify-self:start}
+  .sub small{font-size:12.5px;color:var(--paper-3);line-height:1.7}
+  .sub .ok{display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--gold-deep);border-radius:6px;color:var(--gold-hi);font-size:15px;line-height:1.7}
+  @media (max-width:560px){.sub .row{grid-template-columns:1fr}.sub{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -711,6 +747,54 @@
     </div>
   </section>
 
+  <section class="blk">
+    <span class="eyebrow">先挑一條路</span>
+    <h2 class="sec">你是誰？我帶你到最有用的那一頁</h2>
+    <p class="lede">房仲、屋主、繼承家庭、同業，各自關心的事不一樣。先選一個身分，直接看相關文章、試算工具和服務。</p>
+    <div class="route">
+      <div class="rt">
+        <span class="tag2">房仲・不動產業務</span>
+        <h3>帶看到成交，先把風險判斷清楚</h3>
+        <p>產權有沒有漏查、這筆貸款過不過、各項稅費誰負擔，成交前先抓準。</p>
+        <div class="goes">
+          <a href="a-sale-flow.html">買賣過戶稅費：誰繳什麼</a>
+          <a href="tools.html">稅費試算與查詢工具</a>
+          <a href="course.html">簽約代書實戰課程</a>
+        </div>
+      </div>
+      <div class="rt">
+        <span class="tag2">屋主・買方</span>
+        <h3>要買賣房子，流程和稅先搞懂</h3>
+        <p>過戶要走幾步、我要繳哪些稅、找代書怎麼收費，先有個底再開始。</p>
+        <div class="goes">
+          <a href="a-sale-flow.html">過戶流程與稅費</a>
+          <a href="pricing.html">代書收費標準</a>
+          <a href="contact.html">諮詢我的案件</a>
+        </div>
+      </div>
+      <div class="rt">
+        <span class="tag2">繼承家庭</span>
+        <h3>家人過世，不知道從哪開始</h3>
+        <p>繼承有期限、遺產稅要申報、誰是繼承人、要不要拋棄，順序排對就不慌。</p>
+        <div class="goes">
+          <a href="a-inherit-deadline.html">繼承登記期限與罰鍰</a>
+          <a href="a-renounce-3months.html">拋棄繼承三個月</a>
+          <a href="contact.html">繼承案件諮詢</a>
+        </div>
+      </div>
+      <div class="rt">
+        <span class="tag2">同業・新手地政士</span>
+        <h3>想把實務練熟、把工具用起來</h3>
+        <p>從簽約現場的判斷順序學起，配線上工具和年費社群，少走冤枉路。</p>
+        <div class="goes">
+          <a href="course.html">簽約代書實戰課程</a>
+          <a href="tools.html">線上地政工具</a>
+          <a href="tools.html">年費社群與客製</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="blk band">
     <span class="eyebrow">現場的四個時刻</span>
     <h2 class="sec">這些問題，你在簽約桌上問過自己嗎</h2>
@@ -739,6 +823,53 @@
       <li><h3>簽委任、備文件</h3><p>給你文件清單與時程表，缺什麼一次講清楚。</p></li>
       <li><h3>送件到結案</h3><p>地政士親自送件、補正與領件，每個節點主動回報。</p></li>
     </ol>
+  </section>
+
+  <section class="blk">
+    <span class="eyebrow">地政名詞小辭典</span>
+    <h2 class="sec">看文件卡住的那幾個詞，先用白話講清楚</h2>
+    <p class="lede">謄本、持分、公告現值這些詞，簽約桌上最常被問。下面用一句話解釋，打字可以直接篩選。</p>
+    <div class="gloss-find"><input type="search" id="glossFind" placeholder="輸入關鍵字篩選，例如：稅、繼承、謄本" aria-label="篩選名詞"></div>
+    <dl class="gloss" id="glossList">
+      <div class="gterm"><dt>謄本</dt><dd>地政或戶政機關核發的紀錄文件。土地、建物謄本記載標示、所有權和他項權利，是查產權的第一份資料。</dd></div>
+      <div class="gterm"><dt>持分（權利範圍）</dt><dd>一筆不動產由多人共有時，每個人擁有的比例，例如 1/2、1/3。</dd></div>
+      <div class="gterm"><dt>使用分區</dt><dd>都市計畫把土地劃分的用途類別（住宅區、商業區、工業區等），決定這塊地能蓋什麼、做什麼用。</dd></div>
+      <div class="gterm"><dt>公告現值</dt><dd>政府每年公告的土地價格，用來計算土地增值稅，通常低於市價。</dd></div>
+      <div class="gterm"><dt>公告地價</dt><dd>每三年調整一次的土地價格，用來計算每年要繳的地價稅。</dd></div>
+      <div class="gterm"><dt>他項權利</dt><dd>所有權以外、設定在不動產上的權利，最常見的是銀行的抵押權。</dd></div>
+      <div class="gterm"><dt>土地增值稅</dt><dd>土地移轉時，就土地「漲價」的部分課的稅，原則上由賣方負擔。</dd></div>
+      <div class="gterm"><dt>契稅</dt><dd>建物（房屋）移轉時課的稅，原則上由買方負擔。</dd></div>
+      <div class="gterm"><dt>房地合一稅</dt><dd>2016 年後取得的房地出售時，就「獲利」課的所得稅，持有越久稅率越低。</dd></div>
+      <div class="gterm"><dt>拋棄繼承</dt><dd>繼承人向法院聲明不繼承，須在知道可以繼承時起三個月內辦理，連同債務一起不繼承。</dd></div>
+      <div class="gterm"><dt>代位繼承</dt><dd>繼承人比被繼承人先過世時，由他的直系血親卑親屬（通常是孫輩）承接他原本的應繼分。</dd></div>
+      <div class="gterm"><dt>保存登記（第一次登記）</dt><dd>建物蓋好後，第一次辦理的所有權登記，之後才能買賣、設定抵押。</dd></div>
+    </dl>
+    <p class="gloss-none" id="glossNone">沒有符合的名詞，換個關鍵字試試，或直接問我。</p>
+  </section>
+
+  <section class="blk">
+    <span class="eyebrow">保持聯繫</span>
+    <div class="sub">
+      <h3>訂閱「玖靈地政快訊」</h3>
+      <p class="lede">不定期寄出繼承、買賣、贈與與稅務的實務提醒，以及網站新工具、新文章。隨時可退訂，Email 只用於電子報與通知。</p>
+      <form id="subForm" novalidate>
+        <input type="email" id="subEmail" name="email" placeholder="你的 Email" autocomplete="email" required>
+        <div class="row">
+          <select id="subWho" name="identity" aria-label="你的身分">
+            <option value="">你的身分（選填）</option>
+            <option>房仲・不動產業務</option>
+            <option>屋主・買方</option>
+            <option>繼承家庭</option>
+            <option>同業・新手地政士</option>
+            <option>其他</option>
+          </select>
+          <input type="text" id="subWant" name="want" placeholder="最想解決什麼？（選填）">
+        </div>
+        <button type="submit" class="btn solid">免費訂閱</button>
+        <small>送出代表你同意收到電子報，我不會把你的 Email 給第三方。也可以直接加 LINE：<a href="https://line.me/ti/p/~jtk1339" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">jtk1339</a>。</small>
+      </form>
+      <div class="ok" id="subOk">已收到，謝謝訂閱！之後有實務提醒和新工具，我會寄到這個 Email。</div>
+    </div>
   </section>
 
   <section class="blk">
@@ -783,18 +914,6 @@
 
 <script>
 (function(){
-  // 24 講清單（兩欄排列）
-  var L = ["謄本完全解析","國有地交換實務","108 年案件回顧與案例分享","車位贈與實務","特定工廠登記實務","搭排搭橋與補辦","一般工廠登記","買賣解約實務","繼承登記","抵押權","共有物處分與分割","建物第一次登記","房地合一稅與土增稅","地政士法與洗錢防制","農地與農業用地移轉","預告登記、查封與限制登記","信託登記","都市更新與危老重建","公同共有與祭祀公業","土地徵收與區段徵收","身分核對、印鑑證明與冒名風險","地上權、農育權與不動產役權","時效取得與相鄰關係","遺產稅與贈與稅申報"];
-  // 各講簡報（Google 雲端硬碟檔案 ID；會員用開通的 Gmail 登入即可直接開啟）
-  var D = ["1WWeovNylLcM5PqM0BeIE_axMFgVnEedp", "1nVXZkIohy-Lr6NwIljy0becJ3l0tZw8v", "1KUjyc6zrXswITWQnmznXnCOjC2laBCPZ", "1JCRdZgL_7F1FLEeUgLpxY1QshN3j3kt2", "1xv3TylF9H7nQIpt5chX_fvwDNXvJAGer", "1KyTCH6NPQe5SXjhboWByw-ToiNEJkTjP", "1teomiUf_lmK02p9VjAS1ALKl5udN_ngd", "1JKCiWZn44RsVoyqOb4fnDSG546Rzxduy", "1pnh9acQOA1olbuglA_XIH8yDRSoeT9Mf", "190iXo8SMW3X-19P7XmaxJ291gCVT5ON9", "1kzrOHM43EiOSiRcyOVI2BRbOIjk3HFwD", "1LNd13synMYCQAupXwlFXAxxRIPVPj6ME", "1nyFFlBfasEpAQCk-UjDDHsNGMPkWYCvk", "14wsuCeA8hPhjckt4x1ePrzjVCY_7_pOT", "16AAlHRfqqdUbiIp7R59n7JEnnylfgboMOi88ULnfpKE", "1AF-GqqLS7EecZhrkDQyD26_fk5j5x4_XJ7xCbQaIXxE", "1fsBNj4AKgKVkKsJFR2PDV2RO0hMhBkRYG1yEeRtAVY0", "12thLmuzjn6064D0hX4lfU-VJj9WLswUL7rz_lF0tFMM", "1X_Ff4dzKn6-J0u_PubGRm05kH4TdwAn4npmv_CWn628"];
-  var EXTRA = [[35, "外國人與大陸人士取得不動產", "15mPpi_YgNIM7gPug6Pz9YxZYKn2OPhLFtWSLAVx2qs4"]];
-  function lecItem(no, t, id){
-    var n = '<span>第 ' + (no < 10 ? "0" : "") + no + ' 講</span>';
-    if (!id) return '<li class="soon">' + n + '<em>' + t + '</em><i>準備中</i></li>';
-    return '<li><a href="https://drive.google.com/file/d/' + id + '/view" target="_blank" rel="noopener noreferrer">' + n + '<em>' + t + '</em><i>開啟 ↗</i></a></li>';
-  }
-  var lec = document.getElementById("lectures");
-  if (lec) lec.innerHTML = L.map(function(t, i){ return lecItem(i + 1, t, D[i]); }).join("") + EXTRA.map(function(x){ return lecItem(x[0], x[1], x[2]); }).join("");
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   var cur = document.querySelector('nav.main a[aria-current="page"]');
@@ -823,6 +942,44 @@
       } catch(e) { toast(v); }
     });
   });
+
+  // 名詞小辭典：即時篩選
+  var gf = document.getElementById("glossFind");
+  if (gf){
+    var terms = Array.prototype.slice.call(document.querySelectorAll("#glossList .gterm"));
+    var none = document.getElementById("glossNone");
+    gf.addEventListener("input", function(){
+      var q = gf.value.trim().toLowerCase(), hit = 0;
+      terms.forEach(function(el){
+        var show = !q || el.textContent.toLowerCase().indexOf(q) > -1;
+        el.style.display = show ? "" : "none";
+        if (show) hit++;
+      });
+      none.style.display = hit ? "none" : "block";
+    });
+  }
+
+  // 訂閱：送到事務所的 Apps Script，寫入訂閱名單
+  var SUB_EP = "https://script.google.com/macros/s/AKfycbwNskshzsUguDPOsUatlYoSb9NfNyQ_4yMCU0BZA_et9S8QRBRgFSI7Iy4CpIN_J6INpA/exec";
+  var sf = document.getElementById("subForm");
+  if (sf){
+    sf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var email = document.getElementById("subEmail").value.trim();
+      if (!email || email.indexOf("@") < 1){ toast("請填寫正確的 Email"); return; }
+      var body = new URLSearchParams();
+      body.set("api", "subscribe");
+      body.set("email", email);
+      body.set("identity", document.getElementById("subWho").value || "");
+      body.set("want", document.getElementById("subWant").value.trim() || "");
+      body.set("src", "home");
+      try {
+        fetch(SUB_EP, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}, body: body.toString() }).catch(function(){});
+      } catch(e){}
+      sf.style.display = "none";
+      document.getElementById("subOk").style.display = "block";
+    });
+  }
 })();
 </script>
 </body>
