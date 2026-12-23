@@ -609,6 +609,18 @@
   ol.lectures li.soon i{border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px}
   .lec-tip{margin:14px 0 0;font-size:14px;line-height:1.75;color:var(--paper-3)}
   .lec-tip b{color:var(--gold);font-weight:600}
+  .sub{border:1px solid var(--soft);border-radius:var(--r);background:linear-gradient(135deg,rgba(213,177,92,.07),var(--card) 55%);padding:30px 30px;margin-top:30px}
+  .sub h3{font-size:21px;color:var(--paper);margin-bottom:8px}
+  .sub .lede{margin-bottom:4px}
+  .sub form{display:grid;gap:12px;max-width:540px;margin-top:20px}
+  .sub .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sub input,.sub select{background:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--paper);font:inherit;font-size:15px;width:100%}
+  .sub input:focus,.sub select:focus{outline:none;border-color:var(--gold-deep)}
+  .sub select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A68A50' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .sub button{justify-self:start}
+  .sub small{font-size:12.5px;color:var(--paper-3);line-height:1.7}
+  .sub .ok{display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--gold-deep);border-radius:6px;color:var(--gold-hi);font-size:15px;line-height:1.7}
+  @media (max-width:560px){.sub .row{grid-template-columns:1fr}.sub{padding:24px 20px}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "繼承登記六個月內要辦，晚了每個月罰一倍登記費", "description": "繼承登記的期限、罰鍰算法，以及一直不辦會被列冊管理、最後標售。", "datePublished": "2026-10-27", "dateModified": "2026-10-27", "inLanguage": "zh-TW", "mainEntityOfPage": "https://aa44014401.github.io/a-inherit-deadline.html", "image": "https://aa44014401.github.io/og.png", "author": {"@type": "Person", "name": "張兆億", "jobTitle": "地政士", "url": "https://aa44014401.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "玖靈地政士事務所", "url": "https://aa44014401.github.io/"}}
@@ -685,6 +697,27 @@
         <div class="cta-row"><a class="btn solid" href="contact.html">詢問地政士</a><a class="btn" href="t-inherit.html">繼承登記試算 →</a><a class="btn" href="pricing.html">看收費標準</a></div>
       </div>
       <div class="related"><h2>相關文章</h2><div class="art-list"><a href="a-estate-tax-2026.html"><div class="art-meta"><span>繼承</span></div><h2>遺產稅：六個月內申報，2026年免稅額1,333萬、2027年起1,492萬</h2></a><a href="a-farmland-split.html"><div class="art-meta"><span>繼承</span></div><h2>繼承來的農地，一人不到0.25公頃也能分割嗎？</h2></a><a href="a-renounce-3months.html"><div class="art-meta"><span>繼承</span></div><h2>拋棄繼承只有3個月：從哪天開始算、怎麼辦、誰會接手</h2></a></div></div>
+      <div class="sub">
+        <h3>訂閱「玖靈地政快訊」</h3>
+        <p class="lede">繼承、買賣、贈與與稅務的實務提醒，加上網站新工具與新文章，不定期寄給你。隨時可退訂。</p>
+        <form id="subForm" novalidate>
+          <input type="email" id="subEmail" name="email" placeholder="你的 Email" autocomplete="email" required>
+          <div class="row">
+            <select id="subWho" name="identity" aria-label="你的身分">
+              <option value="">你的身分（選填）</option>
+              <option>房仲・不動產業務</option>
+              <option>屋主・買方</option>
+              <option>繼承家庭</option>
+              <option>同業・新手地政士</option>
+              <option>其他</option>
+            </select>
+            <input type="text" id="subWant" name="want" placeholder="最想解決什麼？（選填）">
+          </div>
+          <button type="submit" class="btn solid">免費訂閱</button>
+          <small>送出代表你同意收到電子報，我不會把 Email 給第三方。也可加 LINE：<a href="https://line.me/ti/p/~jtk1339" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">jtk1339</a>。</small>
+        </form>
+        <div class="ok" id="subOk">已收到，謝謝訂閱！之後有實務提醒和新工具，我會寄到這個 Email。</div>
+      </div>
     </article>
     <nav class="pager" aria-label="頁面導覽"><a href="articles.html"><small>← 回到</small><b>地政知識</b></a><a class="next" href="a-estate-tax-2026.html"><small>下一篇 →</small><b>遺產稅：六個月內申報，2026年免稅…</b></a></nav>
   </section>
@@ -716,6 +749,25 @@
 <script>
 (function(){
   document.getElementById("yr").textContent = new Date().getFullYear();
+  (function(){
+    var SUB_EP = "https://script.google.com/macros/s/AKfycbwNskshzsUguDPOsUatlYoSb9NfNyQ_4yMCU0BZA_et9S8QRBRgFSI7Iy4CpIN_J6INpA/exec";
+    var sf = document.getElementById("subForm");
+    if (!sf) return;
+    sf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (!sf.checkValidity()){ sf.reportValidity(); return; }
+      var body = new URLSearchParams();
+      body.set("api", "subscribe");
+      body.set("email", document.getElementById("subEmail").value.trim());
+      body.set("identity", document.getElementById("subWho").value || "");
+      body.set("want", document.getElementById("subWant").value.trim() || "");
+      body.set("src", (location.pathname.split("/").pop() || "article").replace(".html",""));
+      try { fetch(SUB_EP, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"}, body: body.toString() }).catch(function(){}); } catch(e){}
+      sf.style.display = "none";
+      document.getElementById("subOk").style.display = "block";
+    });
+  })();
+
 
   var cur = document.querySelector('nav.main a[aria-current="page"]');
   if (cur) { try { cur.scrollIntoView({block:"nearest",inline:"center"}); } catch(e){} }
