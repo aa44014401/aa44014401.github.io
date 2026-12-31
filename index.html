@@ -649,6 +649,15 @@
   .sub small{font-size:12.5px;color:var(--paper-3);line-height:1.7}
   .sub .ok{display:none;margin-top:14px;padding:14px 16px;border:1px solid var(--gold-deep);border-radius:6px;color:var(--gold-hi);font-size:15px;line-height:1.7}
   @media (max-width:560px){.sub .row{grid-template-columns:1fr}.sub{padding:24px 20px}}
+
+  /* ---------- 社群・直播 ---------- */
+  .social{border:1px solid var(--soft);border-radius:var(--r);background:linear-gradient(135deg,rgba(213,177,92,.08),var(--card) 60%);padding:30px 28px;margin-top:30px}
+  .social h3{font-family:var(--serif);font-size:21px;margin:0 0 6px;color:var(--paper)}
+  .social p{color:var(--paper-2);margin:0 0 18px;font-size:15px}
+  .social .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .sbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink-2);color:var(--paper);text-decoration:none;font-size:15px}
+  .sbtn:hover{border-color:var(--gold-deep);color:var(--gold-hi)}
+  .sbtn .ig{width:19px;height:19px;flex:none}
 </style>
 </head>
 <body>
@@ -869,6 +878,22 @@
         <small>送出代表你同意收到電子報，我不會把你的 Email 給第三方。也可以直接加 LINE：<a href="https://line.me/ti/p/~jtk1339" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">jtk1339</a>。</small>
       </form>
       <div class="ok" id="subOk">已收到，謝謝訂閱！之後有實務提醒和新工具，我會寄到這個 Email。</div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <span class="eyebrow">社群・直播</span>
+    <div class="social">
+      <h3>追蹤 @feathers0804</h3>
+      <p>最新的 Reels、地政懶人包與直播預告都在 Instagram 與 Threads；歷次直播回放收錄在直播留檔，錯過也能回看。</p>
+      <div class="btns">
+        <a class="sbtn" href="https://www.instagram.com/feathers0804/" target="_blank" rel="noopener noreferrer">
+          <svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Instagram ＠feathers0804
+        </a>
+        <a class="sbtn" href="https://www.threads.net/@changyi8584" target="_blank" rel="noopener noreferrer">Threads ＠changyi8584</a>
+        <a class="sbtn" href="live.html">▶ 直播留檔</a>
+      </div>
     </div>
   </section>
 
